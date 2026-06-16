@@ -1,0 +1,254 @@
+/* ===========================================================
+   순수 CSS 고양이.  --beat 변수로 박자(속도)를 조절한다.
+   =========================================================== */
+.cat {
+  --fur: #9a9a9a;
+  --fur-dark: #7c7c7c;
+  --beat: 0.9s;
+  position: relative;
+  width: 160px;
+  height: 220px;
+  margin-bottom: 30px;
+  transform-origin: bottom center;
+}
+
+/* 몸통: 통통하게 */
+.cat__body {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  width: 110px;
+  height: 120px;
+  margin-left: -55px;
+  background: var(--fur);
+  border-radius: 50% 50% 45% 45%;
+  transform-origin: bottom center;
+}
+
+/* 머리 */
+.cat__head {
+  position: absolute;
+  top: -78px;
+  left: 50%;
+  width: 100px;
+  height: 90px;
+  margin-left: -50px;
+  background: var(--fur);
+  border-radius: 50%;
+  transform-origin: bottom center;
+}
+
+/* 귀 */
+.cat__ear {
+  position: absolute;
+  top: -14px;
+  width: 0;
+  height: 0;
+  border-left: 18px solid transparent;
+  border-right: 18px solid transparent;
+  border-bottom: 30px solid var(--fur);
+}
+.cat__ear--left {
+  left: 8px;
+  transform: rotate(-18deg);
+}
+.cat__ear--right {
+  right: 8px;
+  transform: rotate(18deg);
+}
+
+/* 얼굴 요소 */
+.cat__face {
+  position: absolute;
+  inset: 0;
+}
+
+.cat__eye {
+  position: absolute;
+  top: 34px;
+  width: 14px;
+  height: 18px;
+  background: #1c1330;
+  border-radius: 50%;
+}
+.cat__eye--left { left: 26px; }
+.cat__eye--right { right: 26px; }
+
+.cat__eye::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 5px;
+  height: 5px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.cat__nose {
+  position: absolute;
+  top: 52px;
+  left: 50%;
+  width: 12px;
+  height: 9px;
+  margin-left: -6px;
+  background: #ff8aa8;
+  border-radius: 50% 50% 60% 60%;
+}
+
+.cat__whiskers {
+  position: absolute;
+  top: 54px;
+  width: 34px;
+  height: 22px;
+}
+.cat__whiskers--left { left: -28px; }
+.cat__whiskers--right { right: -28px; }
+.cat__whiskers span {
+  position: absolute;
+  width: 34px;
+  height: 1.5px;
+  background: rgba(255, 255, 255, 0.6);
+}
+.cat__whiskers--left span:nth-child(1) { top: 0; transform: rotate(8deg); }
+.cat__whiskers--left span:nth-child(2) { top: 9px; }
+.cat__whiskers--left span:nth-child(3) { top: 18px; transform: rotate(-8deg); }
+.cat__whiskers--right span:nth-child(1) { top: 0; right: 0; transform: rotate(-8deg); }
+.cat__whiskers--right span:nth-child(2) { top: 9px; right: 0; }
+.cat__whiskers--right span:nth-child(3) { top: 18px; right: 0; transform: rotate(8deg); }
+
+/* 팔 */
+.cat__arm {
+  position: absolute;
+  top: 6px;
+  width: 22px;
+  height: 64px;
+  background: var(--fur-dark);
+  border-radius: 12px;
+  transform-origin: top center;
+}
+.cat__arm--left { left: -8px; transform: rotate(20deg); }
+.cat__arm--right { right: -8px; transform: rotate(-20deg); }
+
+/* 다리 */
+.cat__leg {
+  position: absolute;
+  bottom: -22px;
+  width: 26px;
+  height: 40px;
+  background: var(--fur-dark);
+  border-radius: 12px;
+  transform-origin: top center;
+}
+.cat__leg--left { left: 22px; }
+.cat__leg--right { right: 22px; }
+
+/* 꼬리 */
+.cat__tail {
+  position: absolute;
+  bottom: 8px;
+  right: -40px;
+  width: 60px;
+  height: 22px;
+  background: var(--fur-dark);
+  border-radius: 20px;
+  transform-origin: left center;
+}
+
+/* 바닥 그림자 */
+.cat__shadow {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 120px;
+  height: 22px;
+  margin-left: -60px;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 50%;
+  filter: blur(4px);
+  transform-origin: center;
+}
+
+/* ===========================================================
+   춤 동작 — cat--dancing 일 때만 활성화.
+   각 부위가 --beat 박자에 맞춰 따로 움직인다.
+   =========================================================== */
+.cat--dancing {
+  animation: cat-bounce var(--beat) ease-in-out infinite;
+}
+.cat--dancing .cat__body {
+  animation: body-sway var(--beat) ease-in-out infinite;
+}
+.cat--dancing .cat__head {
+  animation: head-bob var(--beat) ease-in-out infinite;
+}
+.cat--dancing .cat__arm--left {
+  animation: arm-left calc(var(--beat) * 1) ease-in-out infinite;
+}
+.cat--dancing .cat__arm--right {
+  animation: arm-right calc(var(--beat) * 1) ease-in-out infinite;
+}
+.cat--dancing .cat__tail {
+  animation: tail-wag calc(var(--beat) * 0.6) ease-in-out infinite;
+}
+.cat--dancing .cat__leg--left {
+  animation: leg-tap calc(var(--beat) * 0.5) ease-in-out infinite;
+}
+.cat--dancing .cat__leg--right {
+  animation: leg-tap calc(var(--beat) * 0.5) ease-in-out infinite reverse;
+}
+.cat--dancing .cat__shadow {
+  animation: shadow-pulse var(--beat) ease-in-out infinite;
+}
+
+@keyframes cat-bounce {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  25% { transform: translateY(-18px) rotate(0deg); }
+  50% { transform: translateY(0) rotate(3deg); }
+  75% { transform: translateY(-18px) rotate(0deg); }
+}
+
+@keyframes body-sway {
+  0%, 100% { transform: scaleY(1) rotate(-2deg); }
+  50% { transform: scaleY(0.94) rotate(2deg); }
+}
+
+@keyframes head-bob {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes arm-left {
+  0%, 100% { transform: rotate(20deg); }
+  50% { transform: rotate(-150deg); }
+}
+
+@keyframes arm-right {
+  0%, 100% { transform: rotate(-20deg); }
+  50% { transform: rotate(150deg); }
+}
+
+@keyframes tail-wag {
+  0%, 100% { transform: rotate(-12deg); }
+  50% { transform: rotate(20deg); }
+}
+
+@keyframes leg-tap {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(14deg); }
+}
+
+@keyframes shadow-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.35; }
+  25% { transform: scale(0.8); opacity: 0.2; }
+  50% { transform: scale(1); opacity: 0.35; }
+  75% { transform: scale(0.8); opacity: 0.2; }
+}
+
+/* 접근성: 모션 줄이기 설정 존중 */
+@media (prefers-reduced-motion: reduce) {
+  .cat--dancing,
+  .cat--dancing * {
+    animation: none !important;
+  }
+}
